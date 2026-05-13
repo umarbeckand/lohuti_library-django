@@ -1,0 +1,107 @@
+{% extends 'base.html' %}
+
+{% block title %}Услуги{% endblock %}
+
+{% block content %}
+<!-- Page Header -->
+<section class="hero" style="height: 400px;">
+   
+    <div class="hero-overlay"></div>
+    <div class="hero-content" style="padding-top: 120px;">
+        <span class="hero-badge">Для читателей</span>
+        <h2>Наши <span>услуги</span></h2>
+        <p>Широкий спектр библиотечных услуг для всех категорий читателей</p>
+    </div>
+</section>
+
+<!-- Services Grid -->
+<section class="section" style="background: var(--gray);">
+    <div class="section-container">
+        <div class="section-header animate-on-scroll">
+            <span class="section-subtitle">Возможности</span>
+            <h2 class="section-title">Что мы <span>предлагаем</span></h2>
+        </div>
+        
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 30px;">
+            {% for service in services %}
+            <div class="animate-on-scroll" style="background: white; padding: 40px; border-radius: 20px; box-shadow: 0 10px 40px rgba(0,0,0,0.1); transition: all 0.3s;" onmouseover="this.style.transform='translateY(-10px)'; this.style.boxShadow='0 20px 60px rgba(0,0,0,0.15)'" onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 10px 40px rgba(0,0,0,0.1)'">
+                <div style="width: 80px; height: 80px; background: linear-gradient(135deg, var(--gold) 0%, var(--gold-dark) 100%); border-radius: 20px; display: flex; align-items: center; justify-content: center; margin-bottom: 25px;">
+                    <i class="fas fa-{{ service.icon }}" style="font-size: 35px; color: var(--dark);"></i>
+                </div>
+                <h3 style="font-size: 26px; margin-bottom: 15px;">{{ service.title }}</h3>
+                <p style="color: #666; line-height: 1.8;">{{ service.desc }}</p>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- Additional Services -->
+<section class="section">
+    <div class="section-container">
+        <div class="section-header animate-on-scroll">
+            <span class="section-subtitle">Дополнительно</span>
+            <h2 class="section-title">Специальные <span>услуги</span></h2>
+        </div>
+        
+        <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 30px;">
+            <div class="animate-on-scroll" style="display: flex; gap: 25px; padding: 30px; background: white; border-radius: 20px; box-shadow: 0 10px 40px rgba(0,0,0,0.1);">
+               
+                <div>
+                    <h3 style="font-size: 24px; margin-bottom: 10px;">Детская библиотека</h3>
+                    <p style="color: #666; line-height: 1.6; margin-bottom: 15px;">Специальный отдел для юных читателей с богатым фондом детской литературы и развивающими мероприятиями.</p>
+                    <a href="#" style="color: var(--gold); text-decoration: none; font-weight: 600;">Подробнее <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+            
+            <div class="animate-on-scroll" style="display: flex; gap: 25px; padding: 30px; background: white; border-radius: 20px; box-shadow: 0 10px 40px rgba(0,0,0,0.1);">
+                 <div>
+                    <h3 style="font-size: 24px; margin-bottom: 10px;">Wi-Fi зона</h3>
+                    <p style="color: #666; line-height: 1.6; margin-bottom: 15px;">Бесплатный высокоскоростной доступ к интернету во всех читальных залах библиотеки.</p>
+                    <a href="#" style="color: var(--gold); text-decoration: none; font-weight: 600;">Подробнее <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+            
+            <div class="animate-on-scroll" style="display: flex; gap: 25px; padding: 30px; background: white; border-radius: 20px; box-shadow: 0 10px 40px rgba(0,0,0,0.1);">
+                 <div>
+                    <h3 style="font-size: 24px; margin-bottom: 10px;">Печать и копирование</h3>
+                    <p style="color: #666; line-height: 1.6; margin-bottom: 15px;">Услуги печати, копирования и сканирования документов по доступным ценам.</p>
+                    <a href="#" style="color: var(--gold); text-decoration: none; font-weight: 600;">Подробнее <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+            
+            <div class="animate-on-scroll" style="display: flex; gap: 25px; padding: 30px; background: white; border-radius: 20px; box-shadow: 0 10px 40px rgba(0,0,0,0.1);">
+                 <div>
+                    <h3 style="font-size: 24px; margin-bottom: 10px;">Обучающие курсы</h3>
+                    <p style="color: #666; line-height: 1.6; margin-bottom: 15px;">Бесплатные курсы по информационной грамотности и работе с электронными ресурсами.</p>
+                    <a href="#" style="color: var(--gold); text-decoration: none; font-weight: 600;">Подробнее <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Pricing -->
+<section class="section" style="background: linear-gradient(135deg, var(--dark) 0%, var(--dark-light) 100%); color: white;">
+    <div class="section-container">
+        <div class="section-header animate-on-scroll">
+            <span class="section-subtitle" style="color: var(--gold);">Тарифы</span>
+            <h2 class="section-title" style="color: white;">Стоимость <span style="color: var(--gold);">услуг</span></h2>
+        </div>
+        
+        <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; max-width: 1000px; margin: 0 auto;">
+            <div class="animate-on-scroll" style="background: rgba(255,255,255,0.05); padding: 40px; border-radius: 20px; text-align: center;">
+                <h3 style="font-size: 24px; margin-bottom: 10px;">Базовый</h3>
+                <p style="opacity: 0.7; margin-bottom: 20px;">Для всех читателей</p>
+                <div style="font-size: 48px; color: var(--gold); margin-bottom: 20px;">Бесплатно</div>
+                <ul style="list-style: none; margin-bottom: 30px; text-align: left;">
+                    <li style="padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,0.1);"><i class="fas fa-check" style="color: var(--gold); margin-right: 10px;"></i> Абонемент</li>
+                    <li style="padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,0.1);"><i class="fas fa-check" style="color: var(--gold); margin-right: 10px;"></i> Читальный зал</li>
+                    <li style="padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,0.1);"><i class="fas fa-check" style="color: var(--gold); margin-right: 10px;"></i> Wi-Fi</li>
+                    <li style="padding: 10px 0;"><i class="fas fa-check" style="color: var(--gold); margin-right: 10px;"></i> Консультации</li>
+                </ul>
+                <button class="btn" style="background: var(--gold); color: var(--dark); width: 100%;">Выбрать</button>
+            
+    </div>
+</section>
+{% endblock %}

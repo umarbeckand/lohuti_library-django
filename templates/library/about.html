@@ -1,0 +1,162 @@
+{% extends 'base.html' %}
+
+{% block title %}О библиотеке{% endblock %}
+
+{% block content %}
+<!-- Page Header -->
+<section class="hero" style="height: 400px;">
+    >
+    <div class="hero-overlay"></div>
+    <div class="hero-content" style="padding-top: 120px;">
+        <span class="hero-badge">История</span>
+        <h2>О <span>библиотеке</span></h2>
+        <p>Познакомьтесь с историей и миссией библиотеки имени Лохути</p>
+    </div>
+</section>
+
+<!-- History Section -->
+<section class="section" style="background: var(--gray);">
+    <div class="section-container">
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center;">
+            <div class="animate-on-scroll">
+            </div>
+            <div class="animate-on-scroll">
+                <span class="section-subtitle">Наша история</span>
+                <h2 class="section-title" style="text-align: left; margin-bottom: 20px;">С 1935 <span>года</span></h2>
+                <p style="color: #666; margin-bottom: 20px; line-height: 1.8;">
+                    {{ history }}
+                </p>
+                <p style="color: #666; line-height: 1.8;">
+                    Библиотека носит имя Абулькасима Лахути — выдающегося таджикского поэта и общественного деятеля, 
+                    чье творчество стало неотъемлемой частью таджикской литературы.
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Mission Section -->
+<section class="section">
+    <div class="section-container">
+        <div class="section-header animate-on-scroll">
+            <span class="section-subtitle">Миссия</span>
+            <h2 class="section-title">Наша <span>миссия</span></h2>
+        </div>
+        
+        <div style="max-width: 800px; margin: 0 auto; text-align: center;" class="animate-on-scroll">
+            <p style="font-size: 24px; color: #666; line-height: 1.8; font-style: italic;">
+                "{{ mission }}"
+            </p>
+        </div>
+        
+        <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 30px; margin-top: 60px;">
+            <div class="animate-on-scroll" style="text-align: center; padding: 40px; background: white; border-radius: 20px; box-shadow: 0 10px 40px rgba(0,0,0,0.1);">
+                <i class="fas fa-book-reader" style="font-size: 50px; color: var(--gold); margin-bottom: 20px;"></i>
+                <h3 style="font-size: 20px; margin-bottom: 10px;">Доступность</h3>
+                <p style="color: #666; font-size: 14px;">Свободный доступ к знаниям для каждого</p>
+            </div>
+            
+            <div class="animate-on-scroll" style="text-align: center; padding: 40px; background: white; border-radius: 20px; box-shadow: 0 10px 40px rgba(0,0,0,0.1);">
+                <i class="fas fa-shield-alt" style="font-size: 50px; color: var(--gold); margin-bottom: 20px;"></i>
+                <h3 style="font-size: 20px; margin-bottom: 10px;">Сохранность</h3>
+                <p style="color: #666; font-size: 14px;">Сохранение культурного наследия</p>
+            </div>
+            
+            <div class="animate-on-scroll" style="text-align: center; padding: 40px; background: white; border-radius: 20px; box-shadow: 0 10px 40px rgba(0,0,0,0.1);">
+                <i class="fas fa-lightbulb" style="font-size: 50px; color: var(--gold); margin-bottom: 20px;"></i>
+                <h3 style="font-size: 20px; margin-bottom: 10px;">Инновации</h3>
+                <p style="color: #666; font-size: 14px;">Внедрение современных технологий</p>
+            </div>
+            
+            <div class="animate-on-scroll" style="text-align: center; padding: 40px; background: white; border-radius: 20px; box-shadow: 0 10px 40px rgba(0,0,0,0.1);">
+                <i class="fas fa-handshake" style="font-size: 50px; color: var(--gold); margin-bottom: 20px;"></i>
+                <h3 style="font-size: 20px; margin-bottom: 10px;">Сотрудничество</h3>
+                <p style="color: #666; font-size: 14px;">Международные связи и обмен</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Team Section -->
+<section class="section" style="background: linear-gradient(135deg, var(--dark) 0%, var(--dark-light) 100%); color: white;">
+    <div class="section-container">
+        <div class="section-header animate-on-scroll">
+            <span class="section-subtitle" style="color: var(--gold);">Команда</span>
+            <h2 class="section-title" style="color: white;">Наше <span style="color: var(--gold);">руководство</span></h2>
+        </div>
+        
+        <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px;">
+            <div class="animate-on-scroll" style="background: rgba(255,255,255,0.05); padding: 40px; border-radius: 20px; text-align: center;">
+                <div style="width: 120px; height: 120px; background: linear-gradient(135deg, var(--gold) 0%, var(--gold-dark) 100%); border-radius: 50%; margin: 0 auto 20px; display: flex; align-items: center; justify-content: center;">
+                    <i class="fas fa-user" style="font-size: 50px; color: var(--dark);"></i>
+                </div>
+                <h3 style="font-size: 24px; margin-bottom: 5px;">Директор</h3>
+                <p style="opacity: 0.7; margin-bottom: 15px;">Генеральный директор</p>
+                <p style="font-size: 14px; opacity: 0.6;">Руководит деятельностью библиотеки с 2015 года</p>
+            </div>
+            
+            <div class="animate-on-scroll" style="background: rgba(255,255,255,0.05); padding: 40px; border-radius: 20px; text-align: center;">
+                <div style="width: 120px; height: 120px; background: linear-gradient(135deg, var(--gold) 0%, var(--gold-dark) 100%); border-radius: 50%; margin: 0 auto 20px; display: flex; align-items: center; justify-content: center;">
+                    <i class="fas fa-user" style="font-size: 50px; color: var(--dark);"></i>
+                </div>
+                <h3 style="font-size: 24px; margin-bottom: 5px;">Заместитель</h3>
+                <p style="opacity: 0.7; margin-bottom: 15px;">По научной работе</p>
+                <p style="font-size: 14px; opacity: 0.6;">Отвечает за развитие и инновации</p>
+            </div>
+            
+            <div class="animate-on-scroll" style="background: rgba(255,255,255,0.05); padding: 40px; border-radius: 20px; text-align: center;">
+                <div style="width: 120px; height: 120px; background: linear-gradient(135deg, var(--gold) 0%, var(--gold-dark) 100%); border-radius: 50%; margin: 0 auto 20px; display: flex; align-items: center; justify-content: center;">
+                    <i class="fas fa-user" style="font-size: 50px; color: var(--dark);"></i>
+                </div>
+                <h3 style="font-size: 24px; margin-bottom: 5px;">Заместитель</h3>
+                <p style="opacity: 0.7; margin-bottom: 15px;">По работе с фондом</p>
+                <p style="font-size: 14px; opacity: 0.6;">Курирует комплектование фонда</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Achievements -->
+<section class="section">
+    <div class="section-container">
+        <div class="section-header animate-on-scroll">
+            <span class="section-subtitle">Достижения</span>
+            <h2 class="section-title">Наши <span>достижения</span></h2>
+        </div>
+        
+        <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 30px;">
+            <div class="animate-on-scroll" style="display: flex; gap: 20px; padding: 30px; background: white; border-radius: 20px; box-shadow: 0 10px 40px rgba(0,0,0,0.1);">
+                <i class="fas fa-award" style="font-size: 40px; color: var(--gold);"></i>
+                <div>
+                    <h3 style="font-size: 22px; margin-bottom: 10px;">Премия правительства</h3>
+                    <p style="color: #666;">За выдающийся вклад в развитие культуры и образования</p>
+                </div>
+            </div>
+            
+            <div class="animate-on-scroll" style="display: flex; gap: 20px; padding: 30px; background: white; border-radius: 20px; box-shadow: 0 10px 40px rgba(0,0,0,0.1);">
+                <i class="fas fa-globe" style="font-size: 40px; color: var(--gold);"></i>
+                <div>
+                    <h3 style="font-size: 22px; margin-bottom: 10px;">Международное сотрудничество</h3>
+                    <p style="color: #666;">Партнерские отношения с библиотеками более 30 стран</p>
+                </div>
+            </div>
+            
+            <div class="animate-on-scroll" style="display: flex; gap: 20px; padding: 30px; background: white; border-radius: 20px; box-shadow: 0 10px 40px rgba(0,0,0,0.1);">
+                <i class="fas fa-microchip" style="font-size: 40px; color: var(--gold);"></i>
+                <div>
+                    <h3 style="font-size: 22px; margin-bottom: 10px;">Цифровизация</h3>
+                    <p style="color: #666;">Полностью электронный каталог и современные технологии</p>
+                </div>
+            </div>
+            
+            <div class="animate-on-scroll" style="display: flex; gap: 20px; padding: 30px; background: white; border-radius: 20px; box-shadow: 0 10px 40px rgba(0,0,0,0.1);">
+                <i class="fas fa-users" style="font-size: 40px; color: var(--gold);"></i>
+                <div>
+                    <h3 style="font-size: 22px; margin-bottom: 10px;">Образовательные программы</h3>
+                    <p style="color: #666;">Более 100 мероприятий в год для читателей всех возрастов</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

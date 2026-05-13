@@ -1,0 +1,181 @@
+{% extends 'base.html' %}
+
+{% block title %}Главная{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero">
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+        <span class="hero-badge">С 1935 года</span>
+        <h2>Библиотека<br><span>имени Лохути</span></h2>
+        <p>Хранилище мудрости и культурного наследия таджикского народа. Более 2.5 миллионов книг ждут своих читателей.</p>
+        <div class="hero-buttons">
+            <a href="{% url 'catalog' %}" class="btn btn-primary">
+                <i class="fas fa-search"></i> Найти книгу
+            </a>
+            <a href="{% url 'about' %}" class="btn btn-outline">
+                <i class="fas fa-info-circle"></i> Узнать больше
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- Stats Bar -->
+<section class="stats-bar">
+    <div class="stats-container">
+        <div class="stat-item">
+            <div class="stat-number">{{ stats.books }}</div>
+            <div class="stat-label">Книг в фонде</div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-number">{{ stats.readers }}</div>
+            <div class="stat-label">Читателей</div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-number">{{ stats.years }}</div>
+            <div class="stat-label">Лет истории</div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-number">{{ stats.visits }}</div>
+            <div class="stat-label">Посетителей в день</div>
+        </div>
+    </div>
+</section>
+
+<!-- About Preview -->
+<section class="section" style="background: var(--gray);">
+    <div class="section-container">
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center;">
+            <div class="animate-on-scroll">
+                <span class="section-subtitle">О нас</span>
+                <h2 class="section-title" style="text-align: left; margin-bottom: 20px;">Сохраняем <span>культурное наследие</span></h2>
+                <p style="color: #666; margin-bottom: 20px; line-height: 1.8;">
+                    Библиотека имени Абулькасима Лахути — одно из крупнейших книгохранилищ Центральной Азии. 
+                    Наш фонд насчитывает более 2.5 миллионов изданий на различных языках мира.
+                </p>
+                <p style="color: #666; margin-bottom: 30px; line-height: 1.8;">
+                    Мы стремимся сделать знания доступными для каждого, сохраняя и популяризируя 
+                    богатейшее культурное наследие таджикского народа.
+                </p>
+                <a href="{% url 'about' %}" class="btn btn-primary">
+                    <i class="fas fa-arrow-right"></i> Подробнее о библиотеке
+                </a>
+            </div>
+            <div class="animate-on-scroll" style="position: relative;">
+                <img src="/static/images/library-interior.jpg" alt="Интерьер библиотеки" style="width: 100%; border-radius: 20px; box-shadow: 0 20px 60px rgba(0,0,0,0.2);">
+                <div style="position: absolute; bottom: -30px; left: -30px; background: linear-gradient(135deg, var(--gold) 0%, var(--gold-dark) 100%); padding: 30px; border-radius: 20px; color: var(--dark);">
+                    <i class="fas fa-award" style="font-size: 40px; margin-bottom: 10px;"></i>
+                    <h4 style="font-size: 24px; margin-bottom: 5px;">91 год</h4>
+                    <p style="font-size: 14px; opacity: 0.8;">Истории и традиций</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Announcements -->
+<section class="section">
+    <div class="section-container">
+        <div class="section-header animate-on-scroll">
+            <span class="section-subtitle">Анонсы</span>
+            <h2 class="section-title">Актуальные <span>события</span></h2>
+        </div>
+        
+        <div class="cards-grid">
+            {% for item in announcements %}
+            <div class="card animate-on-scroll">
+                <div class="card-content">
+                    <div class="card-date">{{ item.date }}</div>
+                    <h3>{{ item.title }}</h3>
+                    <p>{{ item.desc }}</p>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- Services Preview -->
+<section class="section" style="background: linear-gradient(135deg, var(--dark) 0%, var(--dark-light) 100%); color: white;">
+    <div class="section-container">
+        <div class="section-header animate-on-scroll">
+            <span class="section-subtitle" style="color: var(--gold);">Услуги</span>
+            <h2 class="section-title" style="color: white;">Что мы <span style="color: var(--gold);">предлагаем</span></h2>
+        </div>
+        
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 30px;">
+            <div class="animate-on-scroll" style="background: rgba(255,255,255,0.05); padding: 40px; border-radius: 20px; text-align: center; transition: all 0.3s; cursor: pointer;" onmouseover="this.style.transform='translateY(-10px)'; this.style.background='rgba(201,162,39,0.2)'" onmouseout="this.style.transform='translateY(0)'; this.style.background='rgba(255,255,255,0.05)'">
+                <i class="fas fa-book" style="font-size: 50px; color: var(--gold); margin-bottom: 20px;"></i>
+                <h3 style="font-size: 24px; margin-bottom: 15px;">Абонемент</h3>
+                <p style="opacity: 0.7; font-size: 14px;">Берите книги на дом сроком до 30 дней</p>
+            </div>
+            
+            <div class="animate-on-scroll" style="background: rgba(255,255,255,0.05); padding: 40px; border-radius: 20px; text-align: center; transition: all 0.3s; cursor: pointer;" onmouseover="this.style.transform='translateY(-10px)'; this.style.background='rgba(201,162,39,0.2)'" onmouseout="this.style.transform='translateY(0)'; this.style.background='rgba(255,255,255,0.05)'">
+                <i class="fas fa-chair" style="font-size: 50px; color: var(--gold); margin-bottom: 20px;"></i>
+                <h3 style="font-size: 24px; margin-bottom: 15px;">Читальный зал</h3>
+                <p style="opacity: 0.7; font-size: 14px;">Комфортные условия для работы с книгами</p>
+            </div>
+            
+            <div class="animate-on-scroll" style="background: rgba(255,255,255,0.05); padding: 40px; border-radius: 20px; text-align: center; transition: all 0.3s; cursor: pointer;" onmouseover="this.style.transform='translateY(-10px)'; this.style.background='rgba(201,162,39,0.2)'" onmouseout="this.style.transform='translateY(0)'; this.style.background='rgba(255,255,255,0.05)'">
+                <i class="fas fa-laptop" style="font-size: 50px; color: var(--gold); margin-bottom: 20px;"></i>
+                <h3 style="font-size: 24px; margin-bottom: 15px;">Электронный каталог</h3>
+                <p style="opacity: 0.7; font-size: 14px;">Поиск книг в режиме онлайн</p>
+            </div>
+            
+            <div class="animate-on-scroll" style="background: rgba(255,255,255,0.05); padding: 40px; border-radius: 20px; text-align: center; transition: all 0.3s; cursor: pointer;" onmouseover="this.style.transform='translateY(-10px)'; this.style.background='rgba(201,162,39,0.2)'" onmouseout="this.style.transform='translateY(0)'; this.style.background='rgba(255,255,255,0.05)'">
+                <i class="fas fa-users" style="font-size: 50px; color: var(--gold); margin-bottom: 20px;"></i>
+                <h3 style="font-size: 24px; margin-bottom: 15px;">Экскурсии</h3>
+                <p style="opacity: 0.7; font-size: 14px;">Обзорные экскурсии для групп</p>
+            </div>
+        </div>
+        
+        <div style="text-align: center; margin-top: 50px;">
+            <a href="{% url 'services' %}" class="btn btn-primary">
+                <i class="fas fa-arrow-right"></i> Все услуги
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- Gallery Preview -->
+<section class="section">
+    <div class="section-container">
+        <div class="section-header animate-on-scroll">
+            <span class="section-subtitle">Галерея</span>
+            <h2 class="section-title">Наши <span>пространства</span></h2>
+        </div>
+        
+        <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px;">
+            <div class="animate-on-scroll" style="grid-row: span 2;">
+                <img src="/static/images/library-interior.jpg" alt="Интерьер" style="width: 100%; height: 100%; object-fit: cover; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.1);">
+            </div>
+            <div class="animate-on-scroll">
+                <img src="/static/images/reading-room.jpg" alt="Читальный зал" style="width: 100%; height: 250px; object-fit: cover; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.1);">
+            </div>
+            <div class="animate-on-scroll">
+                <img src="/static/images/books-shelf.jpg" alt="Книги" style="width: 100%; height: 250px; object-fit: cover; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.1);">
+            </div>
+            <div class="animate-on-scroll" style="grid-column: span 2;">
+                <img src="/static/images/library-service.jpg" alt="Услуги" style="width: 100%; height: 250px; object-fit: cover; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.1);">
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA Section -->
+<section class="section" style="background: linear-gradient(135deg, var(--gold) 0%, var(--gold-dark) 100%);">
+    <div class="section-container">
+        <div style="text-align: center; max-width: 800px; margin: 0 auto;" class="animate-on-scroll">
+            <h2 style="font-size: 48px; color: var(--dark); margin-bottom: 20px;">Станьте читателем прямо сейчас</h2>
+            <p style="font-size: 18px; color: var(--dark); opacity: 0.8; margin-bottom: 40px;">
+                Получите доступ к миллионам книг, электронным ресурсам и эксклюзивным материалам. 
+                Регистрация бесплатна и занимает всего несколько минут.
+            </p>
+            <a href="{% url 'contact' %}" class="btn" style="background: var(--dark); color: var(--gold);">
+                <i class="fas fa-user-plus"></i> Стать читателем
+            </a>
+        </div>
+    </div>
+</section>
+{% endblock %}
